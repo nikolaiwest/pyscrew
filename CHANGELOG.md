@@ -1,5 +1,14 @@
 # Changelog
 
+## v1.2.5 — 2026-12-23
+
+- Raised the minimum Python version to 3.12.
+- Raised the minimum versions of `requests`, `tqdm`, `pytest` and `black` to exclude releases with known vulnerabilities.
+- Updated the remaining dependency ranges, added support for pandas 3, and declared `numpy` as a direct dependency.
+- Added a timeout to Zenodo downloads so that stalled connections no longer hang indefinitely.
+- Fixed pipeline tests that reported success even when they failed.
+- No dataset changes; the data is identical to v1.2.4.
+
 ## v1.2.4 — 2026-11-01
 
 - Fixed an s04 labeling issue: corrected 84 `scenario_condition` values and reassigned 49 runs from class 503 to class 502 to match recorded controller settings.

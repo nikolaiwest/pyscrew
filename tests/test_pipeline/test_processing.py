@@ -4,9 +4,6 @@ def test_process_data(scenario_name="s05"):
 
     Args:
         scenario_name: Short name of the scenario to test
-
-    Returns:
-        True if test passes, False otherwise
     """
     import unittest.mock as mock
 
@@ -32,36 +29,28 @@ def test_process_data(scenario_name="s05"):
         force_download=False,
     )
 
-    try:
-        # Create mock dataset with dummy data
-        with mock.patch("pyscrew.core.ScrewDataset.from_config") as mock_from_config:
-            # Create a mock dataset that will be returned
-            mock_dataset = mock.MagicMock()
-            mock_dataset.processed_data = {
-                "time_values": [0.0, 0.1, 0.2],
-                "torque_values": [1.0, 2.0, 3.0],
-                "angle_values": [0.5, 1.0, 1.5],
-                "gradient_values": [0.1, 0.2, 0.3],
-                "step_values": [1, 1, 1],
-                "class_labels": ["normal", "normal", "normal"],
-            }
-            mock_from_config.return_value = mock_dataset
+    # Create mock dataset with dummy data
+    with mock.patch("pyscrew.core.ScrewDataset.from_config") as mock_from_config:
+        # Create a mock dataset that will be returned
+        mock_dataset = mock.MagicMock()
+        mock_dataset.processed_data = {
+            "time_values": [0.0, 0.1, 0.2],
+            "torque_values": [1.0, 2.0, 3.0],
+            "angle_values": [0.5, 1.0, 1.5],
+            "gradient_values": [0.1, 0.2, 0.3],
+            "step_values": [1, 1, 1],
+            "class_labels": ["normal", "normal", "normal"],
+        }
+        mock_from_config.return_value = mock_dataset
 
-            # Also mock the pipeline's fit_transform to return the same mock dataset
-            with mock.patch(
-                "sklearn.pipeline.Pipeline.fit_transform", return_value=mock_dataset
-            ):
-                # Call the function under test
-                result = process_data(pipeline_config)
+        # Also mock the pipeline's fit_transform to return the same mock dataset
+        with mock.patch(
+            "sklearn.pipeline.Pipeline.fit_transform", return_value=mock_dataset
+        ):
+            # Call the function under test
+            result = process_data(pipeline_config)
 
-                if result == mock_dataset.processed_data:
-                    return True
-                else:
-                    return False
-
-    except Exception as e:
-        print(f"❌ Test failed with error: {str(e)}")
-        return False
+            assert result == mock_dataset.processed_data
 
 
 if __name__ == "__main__":

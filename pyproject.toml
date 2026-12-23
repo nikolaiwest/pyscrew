@@ -9,24 +9,25 @@ build-backend = "setuptools.build_meta"
 # Core project metadata
 [project]
 name = "pyscrew"
-version = "1.2.4"
+version = "1.2.5"
 description = "A Python package for accessing industrial research data from a screw driving system"
 authors = [
     { name = "Nikolai West", email = "nikolai.west@tu-dortmund.de" }
 ]
-requires-python = ">=3.11"
+requires-python = ">=3.12"
 readme = "README.md"
 license = "CC-BY-4.0"
 
 # Core dependencies
 dependencies = [
-    "requests>=2.28.0,<3.0.0",     # For downloading files via Zenodo
-    "tqdm>=4.65.0,<5.0.0",         # For progress bars during downloads
-    "pyyaml>=6.0.0,<7.0.0",        # For loading scenario info
+    "requests>=2.33.0,<3.0.0",     # For downloading files via Zenodo
+    "tqdm>=4.66.3,<5.0.0",         # For progress bars during downloads
+    "pyyaml>=6.0.2,<7.0.0",        # For loading scenario info
     "pydantic>=2.10.6,<3.0.0",     # For data validation
     "scikit-learn>=1.6.1,<2.0.0",  # For data preprocessing (fixed hyphen)
-    "pandas>=2.2.3,<3.0.0",        # For data handling
-    "typing-extensions>=4.0.0,<5.0.0",  # For enhanced type hints
+    "numpy>=2.2.5,<3.0.0",         # For numerical operations
+    "pandas>=2.3.3,<4.0.0",        # For data handling
+    "typing-extensions>=4.12.2,<5.0.0",  # For enhanced type hints
 ]
 
 # Project classifiers for PyPI
@@ -34,7 +35,7 @@ classifiers = [
     "Development Status :: 3 - Alpha",
     "Intended Audience :: Science/Research",
     "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
     "Topic :: Scientific/Engineering",
     "Operating System :: OS Independent",
     "Natural Language :: English",
@@ -53,11 +54,11 @@ keywords = [
 # Optional development dependencies
 [project.optional-dependencies]
 test = [
-    "pytest>=7.0.0,<8.0.0",          # Core testing framework
-    "pytest-cov>=4.0.0,<5.0.0",      # Coverage reporting
-    "black>=23.0.0,<24.0.0",         # Code formatting
-    "mypy>=1.0.0,<2.0.0",            # Type checking
-    "ruff>=0.0.280,<1.0.0",          # Fast linting
+    "pytest>=9.0.3,<10.0.0",         # Core testing framework
+    "pytest-cov>=7.0.0,<8.0.0",      # Coverage reporting
+    "black>=26.10.1,<27.0.0",        # Code formatting
+    "mypy>=2.0.0,<3.0.0",            # Type checking
+    "ruff>=0.17.0,<1.0.0",           # Fast linting
 ]
 
 # Project URLs
@@ -69,7 +70,7 @@ Changelog = "https://github.com/nikolaiwest/pyscrew/blob/main/CHANGELOG.md"
 
 # MyPy configuration for type checking
 [tool.mypy]
-python_version = "3.11"               # Target Python version
+python_version = "3.12"               # Target Python version
 warn_return_any = true                # Warn about returning Any
 warn_unused_configs = true            # Warn about unused configs
 disallow_untyped_defs = true          # Require type annotations
@@ -100,7 +101,7 @@ exclude_lines = [                     # Lines to exclude from coverage
 # Black configuration for code formatting
 [tool.ruff]
 line-length = 88
-target-version = "py311"
+target-version = "py312"
 select = [
     "E",    # pycodestyle errors
     "F",    # pyflakes

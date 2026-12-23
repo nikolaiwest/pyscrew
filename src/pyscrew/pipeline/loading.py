@@ -92,6 +92,9 @@ class DataLoader:
     # Large chunks = more memory usage and potential timeout issues
     CHUNK_SIZE = 2 * 1024 * 1024
 
+    # Seconds to wait for a connection and between received bytes (not a total limit)
+    REQUEST_TIMEOUT = (10, 60)
+
     def __init__(
         self,
         scenario_config: ScenarioConfig,
@@ -290,7 +293,7 @@ class DataLoader:
         - Allows for progress monitoring if needed
         """
         logger.debug(f"Beginning MD5 calculation for '{file_path.name}'")
-        md5_hash = hashlib.md5()
+        md5_hash = hashlib.md5(usedforsecurity=False)
 
         with open(file_path, "rb") as f:
             for chunk in iter(lambda: f.read(self.CHUNK_SIZE), b""):
@@ -357,7 +360,9 @@ class DataLoader:
         )
         try:
             # Start streaming download
-            response = requests.get(self.download_url, stream=True)
+            response = requests.get(
+                self.download_url, stream=True, timeout=self.REQUEST_TIMEOUT
+            )
             response.raise_for_status()
 
             total_size = int(response.headers.get("content-length", 0))
