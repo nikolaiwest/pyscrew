@@ -4,9 +4,6 @@ def test_validate_data(scenario_name="s05"):
 
     Args:
         scenario_name: Short name of the scenario to test
-
-    Returns:
-        True if test passes, False otherwise
     """
     from pyscrew.config import PipelineConfig
     from pyscrew.pipeline.validating import validate_data
@@ -30,24 +27,18 @@ def test_validate_data(scenario_name="s05"):
         force_download=False,
     )
 
-    try:
-        # Create mock data with dummy values using nested lists
-        mock_data = {
-            "time_values": [[0.0, 0.1, 0.2], [0.0, 0.1, 0.2], [0.0, 0.1, 0.2]],
-            "torque_values": [[1.0, 2.0, 3.0], [1.0, 2.0, 3.0], [1.0, 2.0, 3.0]],
-            "angle_values": [[0.5, 1.0, 1.5], [0.5, 1.0, 1.5], [0.5, 1.0, 1.5]],
-            "gradient_values": [[0.1, 0.2, 0.3], [0.1, 0.2, 0.3], [0.1, 0.2, 0.3]],
-            "step_values": [1, 1, 1],
-            "class_labels": ["normal", "normal", "normal"],
-        }
+    # Create mock data with dummy values using nested lists
+    mock_data = {
+        "time_values": [[i * 0.0012 for i in range(1000)] for _ in range(3)],
+        "torque_values": [[1.0] * 1000 for _ in range(3)],
+        "angle_values": [[0.5] * 1000 for _ in range(3)],
+        "gradient_values": [[0.1] * 1000 for _ in range(3)],
+        "step_values": [[1] * 1000 for _ in range(3)],
+        "class_values": ["normal", "normal", "normal"],
+    }
 
-        # Call the function under test
-        validate_data(mock_data, pipeline_config)
-        return True
-
-    except Exception as e:
-        print(f"❌ Test failed with error: {str(e)}")
-        return False
+    # Call the function under test
+    assert validate_data(mock_data, pipeline_config) is True
 
 
 if __name__ == "__main__":
